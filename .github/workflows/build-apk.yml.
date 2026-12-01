@@ -10,7 +10,17 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - run: unzip -o eco-craft-android.zip -x '.github/*'
+      - name: Unzip project
+        run: |
+          ls -la
+          zip=$(find . -maxdepth 2 -iname '*.zip' | head -n 1)
+          if [ -n "$zip" ]; then
+            unzip -o "$zip" -x '.github/*'
+          fi
+          if [ ! -f settings.gradle ]; then
+            echo "::error::Project not found. Upload eco-craft-android.zip to the repository."
+            exit 1
+          fi
 
       - uses: actions/setup-java@v5
         with:
