@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECO CRAFT App</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { background: #f3f7f2; color: #14231a; font-family: Inter, sans-serif; }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+  .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .screen { max-width: 390px; min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
+
+  /* Home */
+  #home main { flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 20px 20px; }
+  #home h1 { font-size: 28px; color: #17603a; }
+  #home header p { margin-top: 4px; font-size: 14px; color: #4a5c50; }
+  .hero { display: flex; flex-direction: column; gap: 14px; background: #17603a; color: #fff; border-radius: 20px; padding: 22px; }
+  .hero h2 { font-size: 22px; line-height: 1.25; }
+  .hero p { font-size: 14px; line-height: 1.5; color: #dcefe2; }
+  .hero button { min-height: 48px; border: 0; border-radius: 12px; background: #ffd35a; color: #14231a; font-size: 16px; font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card { min-height: 112px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding: 16px; text-align: left; background: #fff; border: 1px solid #d5e2d8; border-radius: 16px; }
+  .card svg { width: 28px; height: 28px; color: #17603a; }
+  .card b { font-size: 15px; font-weight: 600; }
+  .card span { font-size: 12px; color: #4a5c50; }
+  .tips h2 { font-size: 18px; margin-bottom: 10px; }
+  .tip { background: #fff; border: 1px solid #d5e2d8; border-radius: 16px; padding: 16px; }
+  .tip b { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: #17603a; }
+  .tip p { font-size: 13px; line-height: 1.5; color: #4a5c50; }
+  nav { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 8px 16px; background: #fff; border-top: 1px solid #d5e2d8; }
+  nav button { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: 0; border-radius: 12px; color: #4a5c50; font-size: 12px; }
+  nav button.active { background: #e2f0e6; color: #17603a; font-weight: 600; }
+  nav svg { width: 22px; height: 22px; }
+
+  /* Customize */
+  #customize { gap: 10px; padding: 14px 20px; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .top button { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: #fff; color: #17603a; }
+  .top svg { width: 22px; height: 22px; }
+  .top h1 { font-size: 22px; color: #17603a; }
+  .box { background: #fff; border: 1px solid #d5e2d8; border-radius: 16px; }
+  .preview { display: flex; flex-direction: column; align-items: center; padding: 8px; }
+  .preview svg { width: 100%; height: 150px; }
+  .preview span { font-size: 13px; font-weight: 600; }
+  h3 { font-family: Inter, sans-serif; font-size: 13px; margin-bottom: 4px; }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+  .option { min-height: 44px; border: 2px solid #d5e2d8; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; }
+  .option[aria-pressed="true"] { background: #17603a; border-color: #17603a; color: #fff; }
+  .colour { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; }
+  .colour[aria-pressed="true"] { background: #fff; border-color: #14231a; color: #14231a; }
+  .dot { width: 20px; height: 20px; border-radius: 50%; }
+  .sliders { padding: 4px 14px; }
+  .sliders label { display: grid; grid-template-columns: 70px 1fr 56px; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; font-weight: 600; }
+  .sliders input { width: 100%; min-width: 0; height: 44px; accent-color: #17603a; }
+  .sliders output { text-align: right; }
+  .footer { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+  .line { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  #save { min-height: 48px; border: 0; border-radius: 12px; background: #17603a; color: #fff; font-size: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: HOME -->
+<div class="screen" id="home">
+  <main>
+    <header>
+      <h1>ECO CRAFT</h1>
+      <p>ECO-BLOCK: waste plastic into furniture</p>
+    </header>
+
+    <section class="hero">
+      <h2>Turn your plastic into something useful</h2>
+      <p>Collect clean, dry plastic and add it to your next block.</p>
+      <button id="addPlastic">Add plastic</button>
+    </section>
+
+    <section class="grid2">
+      <button class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+        <b>Make blocks</b>
+        <span>Step-by-step guide</span>
+      </button>
+      <button class="card" id="openCustomize">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M6 8v12M18 8v12"/></svg>
+        <b>Custom table</b>
+        <span>Design your own</span>
+      </button>
+    </section>
+
+    <section class="tips">
+      <h2>Which plastic to use</h2>
+      <div class="tip">
+        <b>Start with HDPE (2) and PP (5)</b>
+        <p>Wash and dry first. Never melt PVC (3).</p>
+      </div>
+    </section>
+  </main>
+
+  <nav aria-label="Main">
+    <button class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3V11z"/></svg>Home</button>
+    <button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Collect</button>
+    <button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Designs</button>
+    <button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</button>
+  </nav>
+</div>
+
+<!-- SCREEN 2: CUSTOMIZE TABLE -->
+<div class="screen" id="customize" hidden>
+  <div class="top">
+    <button id="back" aria-label="Back to Home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1>Customize your table</h1>
+  </div>
+
+  <div class="box preview">
+    <svg viewBox="0 0 320 190" role="img" aria-label="Preview of your table">
+      <path id="legsPath" fill="none" stroke-width="10" stroke-linecap="round"/>
+      <path id="edgePath"/>
+      <path id="topPath"/>
+    </svg>
+    <span id="summary" aria-live="polite"></span>
+  </div>
+
+  <div class="row" id="shapes"></div>
+
+  <div class="box sliders">
+    <label><span id="lengthName">Length</span><input type="range" id="length" min="50" max="150" step="5" value="100"><output id="lengthOut"></output></label>
+    <label id="breadthRow"><span>Breadth</span><input type="range" id="breadth" min="40" max="90" step="5" value="60"><output id="breadthOut"></output></label>
+    <label><span>Height</span><input type="range" id="height" min="40" max="80" step="5" value="70"><output id="heightOut"></output></label>
+  </div>
+
+  <div><h3>Top thickness (changes weight)</h3><div class="row" id="thicknesses"></div></div>
+  <div><h3>Colour</h3><div class="row" id="colours"></div></div>
+  <div><h3>Legs</h3><div class="row" id="legs"></div></div>
+
+  <div class="footer">
+    <div class="line"><span>Estimated weight</span><span id="weight" aria-live="polite"></span></div>
+    <div class="line"><span>Price</span><span>[YOUR PRICE]</span></div>
+    <button id="save">Save my design</button>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // Change these lists to add your own options
+  const SHAPES = ['Square', 'Round', 'Rectangle'];
+  const THICKNESS = [2, 3, 4]; // cm
+  const COLOURS = [
+    { name: 'Green', fill: '#2f8f5b', shade: '#1d5c3a' },
+    { name: 'Blue',  fill: '#3d7fc4', shade: '#28557f' },
+    { name: 'Grey',  fill: '#9aa3a8', shade: '#667074' },
+    { name: 'Red',   fill: '#b8442f', shade: '#7c2c1e' }
+  ];
+  const LEGS = [
+    { name: 'Plastic', gramsPerCm: 34, colour: null },
+    { name: 'Wood',    gramsPerCm: 25, colour: '#a8743f' },
+    { name: 'Metal',   gramsPerCm: 24, colour: '#5d666b' }
+  ];
+
+  const design = { shape: 2, thick: 1, colour: 0, leg: 0 };
+
+  // Screen switching
+  function show(screen) {
+    $('home').hidden = screen !== 'home';
+    $('customize').hidden = screen !== 'customize';
+    window.scrollTo(0, 0);
+  }
+  $('openCustomize').onclick = () => show('customize');
+  $('back').onclick = () => show('home');
+  $('addPlastic').onclick = () => alert('The Add plastic screen is coming next.');
+
+  // Build option buttons
+  function buildOptions(boxId, key, names, isColour) {
+    names.forEach((name, i) => {
+      const button = document.createElement('button');
+      button.className = isColour ? 'option colour' : 'option';
+      if (isColour) {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.background = COLOURS[i].fill;
+        button.append(dot);
+      }
+      button.append(name);
+      button.onclick = () => { design[key] = i; update(); };
+      $(boxId).append(button);
+    });
+  }
+  buildOptions('shapes', 'shape', SHAPES);
+  buildOptions('thicknesses', 'thick', THICKNESS.map((t) => t + ' cm'));
+  buildOptions('colours', 'colour', COLOURS.map((c) => c.name), true);
+  buildOptions('legs', 'leg', LEGS.map((l) => l.name));
+
+  function update() {
+    const L = Number($('length').value);
+    const rawB = Number($('breadth').value);
+    const H = Number($('height').value);
+    const B = design.shape === 2 ? rawB : L;
+    const t = THICKNESS[design.thick];
+    const colour = COLOURS[design.colour];
+    const leg = LEGS[design.leg];
+
+    // Highlight selected buttons
+    [['shapes', 'shape'], ['thicknesses', 'thick'], ['colours', 'colour'], ['legs', 'leg']].forEach(([boxId, key]) => {
+      [...$(boxId).children].forEach((b, i) => b.setAttribute('aria-pressed', design[key] === i));
+    });
+
+    // Labels
+    $('lengthName').textContent = ['Side', 'Diameter', 'Length'][design.shape];
+    $('breadthRow').hidden = design.shape !== 2;
+    $('lengthOut').textContent = L + ' cm';
+    $('breadthOut').textContent = rawB + ' cm';
+    $('heightOut').textContent = H + ' cm';
+    const size = design.shape === 1 ? L + ' cm wide' : L + ' × ' + B + ' cm';
+    $('summary').textContent = size + ' · ' + colour.name + ' · ' + leg.name + ' legs';
+
+    // Weight estimate: solid top at about 0.95 g per cubic cm, plus four legs
+    const area = design.shape === 1 ? Math.PI * L * L / 4 : L * B;
+    const topKg = area * t * 0.95 / 1000;
+    const legsKg = 4 * (H - t) * leg.gramsPerCm / 1000;
+    $('weight').textContent = 'about ' + Math.round(topKg + legsKg) + ' kg';
+
+    // Table drawing
+    const w = 140 + (L - 50) * 1.5;
+    const d = 24 + (B - 40) * 0.27;
+    const th = t * 3;
+    const h = H * 1.2;
+    const l = 160 - w / 2, r = 160 + w / 2;
+    const y0 = 14, y1 = y0 + d, mid = y0 + d / 2;
+    let top, edge, legs;
+    if (design.shape === 1) {
+      const rx = w / 2, ry = d / 2;
+      top = `M ${l} ${mid} A ${rx} ${ry} 0 0 0 ${r} ${mid} A ${rx} ${ry} 0 0 0 ${l} ${mid} Z`;
+      edge = `M ${l} ${mid} L ${l} ${mid + th} A ${rx} ${ry} 0 0 0 ${r} ${mid + th} L ${r} ${mid} Z`;
+      legs = `M ${160 - rx * 0.35} ${mid} V ${mid + h} M ${160 + rx * 0.35} ${mid} V ${mid + h} M ${160 - rx * 0.7} ${mid + th} V ${y1 + th + h} M ${160 + rx * 0.7} ${mid + th} V ${y1 + th + h}`;
+    } else {
+      const inset = w * 0.12;
+      top = `M ${l + inset} ${y0} H ${r - inset} L ${r} ${y1} H ${l} Z`;
+      edge = `M ${l} ${y1} H ${r} V ${y1 + th} H ${l} Z`;
+      legs = `M ${l + inset + 18} ${mid} V ${mid + h} M ${r - inset - 18} ${mid} V ${mid + h} M ${l + 10} ${y1} V ${y1 + th + h} M ${r - 10} ${y1} V ${y1 + th + h}`;
+    }
+    $('topPath').setAttribute('d', top);
+    $('topPath').setAttribute('fill', colour.fill);
+    $('edgePath').setAttribute('d', edge);
+    $('edgePath').setAttribute('fill', colour.shade);
+    $('legsPath').setAttribute('d', legs);
+    $('legsPath').setAttribute('stroke', leg.colour || colour.shade);
+
+    $('save').textContent = 'Save my design';
+  }
+
+  ['length', 'breadth', 'height'].forEach((id) => $(id).addEventListener('input', update));
+  $('save').onclick = () => { $('save').textContent = 'Design selected (demo only)'; };
+  update();
+</script>
+</body>
+</html>
